@@ -20,14 +20,14 @@ Several other components are required to run a test case:
 
 Test Case Parameters (TcParam.java) - SuT and HLA parameters which tailor the test case to the SuT. These can include federate names, UUIDs, object class names, interaction class names etc.
 
-Local Cache (LocalCache) - a class which holds all the data and states of the HLA application in a compact way. It is more than just a data cache it has a pointer to the IVCT_RTI and it may be programmed to automatically respond to various HLA services. By use of semaphores, the synchronisation of the test case calls can be achieved. This class is a critical component of the test suite and knows how to evaluate details of the test suite.
+Local Cache (LocalCache.java) - a class which holds all the data and states of the HLA application in a compact way. It is more than just a data cache it has a pointer to the IVCT_RTI and it may be programmed to automatically respond to various HLA services. By use of semaphores, the synchronisation of the test case calls can be achieved. This class is a critical component of the test suite and knows how to evaluate details of the test suite.
 
-Federate Ambassador (IVCT_FederateAmbassador) - a class to receive calls from the RTI.
+Federate Ambassador (IVCT_FederateAmbassador.java) - a class to receive and store calls from the RTI.
 
 
 The components interact in the following manner:
 
-Test case parameters should be read from a SuT specific configuration file and is used by the test case to configure the RTI and test case calls.
+Test case parameters should be read from a SuT specific configuration file and are used by the test case to configure the RTI and test case calls.
 
 The local cache is used by the test case and the federate ambassador to capture the application data of the HLA services.
 
