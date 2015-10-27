@@ -17,14 +17,14 @@ A test case writer will decide which services are required to perform the test a
 
 Several other components are required to run a test case:
 
-* IVCT_RTI - the interface to the RTI is wrapped by the IVCT_RTI class to provide all the standard HLA calls as well as sensible combinations of services to make test cases easier to write and maintain. The interface to the federate ambassador has also been wrapped. These wrappers provide access points to do logging, store data, filtering, automatic responses for certain events and test whether a test case has received an abort test case message.
+* IVCT_RTI - the interface to the RTI is wrapped by the IVCT_RTI class to provide all the standard HLA calls as well as sensible combinations of services to make test cases easier to write and maintain. This wrapper provide access points to do logging, store data, filtering, automatic responses for certain events and test whether a test case has received an abort test case message.
 
 
 * Test Case Parameters (TcParam.java) - SuT and HLA parameters which tailor the test case to the SuT. These can include federate names, UUIDs, object class names, interaction class names etc. Currently the data is hard-coded, but will be loaded from a federate specific configuration file in a future release.
 
 * Local Cache (LocalCache.java) - a class which holds all the data and states of the HLA application in a compact way. It is more than just a data cache it has a pointer to the IVCT_RTI and it may be programmed to automatically respond to various HLA services. By use of semaphores, the synchronisation of the test case calls can be achieved. This class is a critical component of the test suite and knows how to evaluate details of the test suite.
 
-* Federate Ambassador (IVCT_FederateAmbassador.java) - a class to receive and store calls from the RTI.
+* Federate Ambassador (IVCT_FederateAmbassador.java) - a class to receive and store calls from the RTI. The interface to the federate ambassador has also been wrapped to provide logging support.
 
 
 The above components interact in the following manner:
