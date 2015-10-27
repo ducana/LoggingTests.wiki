@@ -29,6 +29,8 @@ Several other components are required to run a test case:
 
 The above components interact in the following manner:
 
+The test case uses the IVCT_RTI wrapper to make all calls to the RTI.
+
 Test case parameters should be read from a SuT specific configuration file and are used by the test case to configure the RTI and test case calls.
 
 The local cache is used by the test case and the federate ambassador to capture the application data of the HLA services.
@@ -46,7 +48,7 @@ Currently there is only a demo project structure to demonstrate the usage of the
 This project contains the generic test case code such as the AbstractTestCase.java and code for handling test case verdicts.
 
 ## TC_DEMO
-This project contains files to demonstrate specific test case features. These test cases are not designed to run against a test federate.
+This project contains files to demonstrate specific test case features. These test cases are not designed to run against a SuT.
 
 ## TC_LIB
 This project contains generic functionality for all test cases. The RTIambassador and FedAmbassador wrappers are examples for this project.
