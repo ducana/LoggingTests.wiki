@@ -15,10 +15,10 @@ The preambleAction (preamble) contains the requests and responses to bring the S
 
 A test case writer will decide which services are required to perform the test and distribute these services to the three methods according to which phase the services belong.
 
-The interface to the RTI is wrapped by the IVCT_RTI class to provide all the standard HLA calls as well as sensible combinations of services to make test cases easier to write and maintain. The interface to the federate ambassador has also been wrapped. These wrappers provide access points to do logging, store data, filtering, automatic responses for certain events and test whether a test case has received an abort test case message.
-
-
 Several other components are required to run a test case:
+
+* IVCT_RTI - the interface to the RTI is wrapped by the IVCT_RTI class to provide all the standard HLA calls as well as sensible combinations of services to make test cases easier to write and maintain. The interface to the federate ambassador has also been wrapped. These wrappers provide access points to do logging, store data, filtering, automatic responses for certain events and test whether a test case has received an abort test case message.
+
 
 * Test Case Parameters (TcParam.java) - SuT and HLA parameters which tailor the test case to the SuT. These can include federate names, UUIDs, object class names, interaction class names etc. Currently the data is hard-coded, but will be loaded from a federate specific configuration file in a future release.
 
@@ -43,13 +43,13 @@ Whenever a test case is terminated, a verdict shall be supplied to the caller of
 Currently there is only a demo project structure to demonstrate the usage of the logging tests: it does not correspond to the desired structure specified below. The files have to be distributed differently for the final IVCT structure.
 
 ## TC
-This project contains the generic test case code such as the AbstractTestCase.java and handling test case verdicts.
+This project contains the generic test case code such as the AbstractTestCase.java and code for handling test case verdicts.
 
 ## TC_DEMO
-This project contains files to demonstrate test case features. These test cases are not designed to run against a test federate.
+This project contains files to demonstrate specific test case features. These test cases are not designed to run against a test federate.
 
 ## TC_LIB
-This project contains generic functionality to the test case writer. The RTIambassador and FedAmbassador wrappers are examples for this project.
+This project contains generic functionality for all test cases. The RTIambassador and FedAmbassador wrappers are examples for this project.
 
 ## TC_TMR
 This project contains test cases designed to test the Transfer of Modeling Responsibility (TMR) protocol.
