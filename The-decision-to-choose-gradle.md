@@ -1,4 +1,4 @@
-The state of the art in nowadays software development projects is to use continuous integration systems or at least to have IDE indepentent builds.
+The state of the art in nowadays software development projects is to use continuous integration systems or at least to have IDE independent builds.
 
 In the Java area, three major players have evolved over the past years:
 * Ant (http://ant.apache.org/)
